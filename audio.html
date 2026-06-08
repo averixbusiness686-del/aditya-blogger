@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Edukasi - Blog Pembelajaran Bahasa Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Blog Bahasa Indonesia</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="artikel.html">Artikel</a></li>
+                <li><a href="video.html">Video Edukasi</a></li>
+                <li><a href="audio.html" class="active">Audio Edukasi</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <h2 class="section-title">Audio Edukasi</h2>
+        <div class="audio-container">
+            <div class="audio-player">
+                <div class="audio-cover">
+                    <i class="fas fa-music"></i>
+                </div>
+                <div class="audio-info">
+                    <h3>Lagu Mengenal Tanda Baca</h3>
+                    <p>Audio pembelajaran interaktif untuk memahami tanda baca dalam Bahasa Indonesia</p>
+                </div>
+                <div class="audio-controls">
+                    <button class="play-btn" id="playBtn"><i class="fas fa-play"></i></button>
+                    <audio id="audio-player" src="LAGU%20MENGENAL%20TANDA%20BACA.mp3"></audio>
+                </div>
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="wave-animation">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="back-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Blog Pembelajaran Bahasa Indonesia. All Rights Reserved.</p>
+        <p class="author">Disusun oleh Aditya Muhammad Alfareza</p>
+        <p>Mahasiswa Aktif Universitas Slamet Riyadi Surakarta</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const playBtn = document.getElementById('playBtn');
+        const audio = document.getElementById('audio-player');
+        const progressBar = document.getElementById('progressBar');
+        const progressContainer = document.getElementById('progressContainer');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                document.querySelectorAll('.wave-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'running';
+                });
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                document.querySelectorAll('.wave-bar').forEach(bar => {
+                    bar.style.animationPlayState = 'paused';
+                });
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            const { currentTime, duration } = audio;
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            const duration = audio.duration;
+            audio.currentTime = (clickX / width) * duration;
+        });
+    </script>
+</body>
+</html>
